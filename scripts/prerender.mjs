@@ -82,6 +82,7 @@ const pages = [
   ['/', render('/', homeMeta(), lead(projects[0]))],
   // Empty client-rendered shell for every other URL (admin, unknown paths) — see vercel.json
   ['/app', template.replace(/<link rel="canonical"[^>]*>\s*/, '')],
+  ['/admin', template.replace(/<link rel="canonical"[^>]*>\s*/, '')],
 ];
 for (const [route, html] of pages) write(route, html);
 console.log(`prerender: ${pages.length} pages`);
